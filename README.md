@@ -2,6 +2,10 @@
 
 A two-page Power BI report on bicycle counts at Seattle's Burke-Gilman Trail counter near NE 70th Street. The report covers January 2014 through September 2026 and counts passes in both directions.
 
+[Download the polished Power BI dashboard (.pbix)](https://github.com/sirisuw/burke-gilman-bike-dashboard/raw/refs/heads/main/Burke-Gilman-Bike-Dashboard.pbix)
+
+Open the download in Power BI Desktop to use both pages immediately. The data are included, and Year starts at **All**.
+
 ## Bike Counts
 
 The counter recorded **3,872,605 passes across 3,960 complete, valid days**. The overview shows monthly averages, observed weather differences, and a weekday-by-hour heatmap. The year filter applies to both pages.
@@ -14,13 +18,13 @@ The Azure map shows the mapped Seattle trail and the counter location. Across th
 
 ![Azure map with the Burke-Gilman Trail in teal and the counter in orange, next to hourly and weekday charts](images/trail-timing-preview.png)
 
-## Open in Power BI Desktop
+## Edit or refresh from source
 
 1. Clone the repository or download and extract it. Keep the report, semantic model, and data folders together.
 2. Open [BikeDashboard.pbip](BikeDashboard.pbip) in Windows Power BI Desktop.
 3. Choose **Home → Transform data → Edit parameters**. Set **DataFolder** to the absolute path of the extracted **data** folder and apply the change. Refresh if prompted.
 
-The screenshots above are available directly on GitHub. Interacting with the report requires Power BI Desktop. The Azure basemap needs internet access.
+To refresh the downloadable PBIX against your own copy of the CSVs, set **DataFolder** to their location using the same steps. The Azure basemap needs internet access.
 
 ## Data sources
 

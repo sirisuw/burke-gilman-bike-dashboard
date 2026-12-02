@@ -1,5 +1,6 @@
 **/.pbi/
 *.pbix
+!/Burke-Gilman-Bike-Dashboard.pbix
 *.pbit
 .DS_Store
 Thumbs.db

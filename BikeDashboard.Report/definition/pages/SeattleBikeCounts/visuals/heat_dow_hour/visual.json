@@ -128,13 +128,8 @@
                   "expr": {
                     "FillRule": {
                       "Input": {
-                        "Measure": {
-                          "Expression": {
-                            "SourceRef": {
-                              "Entity": "bike_hourly_detail"
-                            }
-                          },
-                          "Property": "Avg Bikes per Hour"
+                        "SelectRef": {
+                          "ExpressionName": "bike_hourly_detail.Avg Bikes per Hour"
                         }
                       },
                       "FillRule": {
@@ -142,21 +137,31 @@
                           "min": {
                             "color": {
                               "Literal": {
-                                "Value": "'minColor'"
+                                "Value": "'#F3F8F7'"
+                              }
+                            },
+                            "value": {
+                              "Literal": {
+                                "Value": "0D"
                               }
                             }
                           },
                           "max": {
                             "color": {
                               "Literal": {
-                                "Value": "'maxColor'"
+                                "Value": "'#5EADA5'"
+                              }
+                            },
+                            "value": {
+                              "Literal": {
+                                "Value": "170D"
                               }
                             }
                           },
                           "nullColoringStrategy": {
                             "strategy": {
                               "Literal": {
-                                "Value": "'asZero'"
+                                "Value": "'noColor'"
                               }
                             }
                           }
@@ -205,6 +210,13 @@
                       "Value": "'#132D39'"
                     }
                   }
+                }
+              }
+            },
+            "columnAdjustment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'growToFit'"
                 }
               }
             }
@@ -451,7 +463,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Average bicycle counts for each hour of the week · darker cells show higher counts'"
+                  "Value": "'Average bicycles by day and local hour. Darker shading means more bicycles.'"
                 }
               }
             },
