@@ -1,0 +1,9 @@
+relationship 994da4bf-9142-45d4-9d55-16c73183ecc5
+	joinOnDateBehavior: datePartOnly
+	fromColumn: bike_daily.Date
+	toColumn: LocalDateTable_772518b0-f7e8-4d38-bd3a-d10ef08e7333.Date
+
+relationship 'Daily date filters hourly counts'
+	fromColumn: bike_hourly_detail.Date
+	toColumn: bike_daily.Date
+

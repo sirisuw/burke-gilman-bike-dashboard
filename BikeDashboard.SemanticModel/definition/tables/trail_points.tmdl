@@ -1,0 +1,59 @@
+table trail_points
+	lineageTag: 2913f303-46fb-4b0d-ac92-545813b66550
+
+	/// Relative marker size on the map: the counter row is 20x the trail dots
+	measure 'Marker Size' = MAX(trail_points[Weight])
+		formatString: 0.00
+		lineageTag: 4872d794-c604-43a8-b119-7a92baa90c5f
+
+	column PointName
+		dataType: string
+		lineageTag: 0dd7d4a8-8d47-4862-a065-3c207aa7d697
+		summarizeBy: none
+		sourceColumn: PointName
+
+	column Kind
+		dataType: string
+		lineageTag: da5a4ebc-24ba-4d77-9d4a-2877d30d544a
+		summarizeBy: none
+		sourceColumn: Kind
+
+	column Lat
+		dataType: double
+		formatString: 0.000000
+		lineageTag: 48c7d8fb-c97d-4b5f-ae11-72bf0af9bf1c
+		summarizeBy: none
+		sourceColumn: Lat
+
+	column Lon
+		dataType: double
+		formatString: 0.000000
+		lineageTag: cd0d824e-1dd4-4722-a187-4bc045eb702e
+		summarizeBy: none
+		sourceColumn: Lon
+
+	column Weight
+		dataType: double
+		formatString: 0.00
+		lineageTag: ceeda783-f63c-4f9a-a4dc-73ccc27db808
+		summarizeBy: none
+		sourceColumn: Weight
+
+	column Seq
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 54b2bfaf-4422-484e-b227-9892ef3f7af4
+		summarizeBy: none
+		sourceColumn: Seq
+
+	partition trail_points = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(#"DataFolder" & "\trail_points.csv"), [Delimiter=",", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Promoted, {{"PointName", type text}, {"Kind", type text}, {"Lat", type number}, {"Lon", type number}, {"Weight", type number}, {"Seq", Int64.Type}})
+				in
+					Typed
+

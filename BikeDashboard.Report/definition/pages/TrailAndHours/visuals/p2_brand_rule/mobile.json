@@ -1,0 +1,42 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainerMobileState/2.10.0/schema.json",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 3000,
+    "height": 42.631578947368425,
+    "width": 324,
+    "tabOrder": 0
+  },
+  "objects": {
+    "general": [
+      {
+        "properties": {
+          "paragraphs": [
+            {
+              "textRuns": [
+                {
+                  "value": " ",
+                  "textStyle": {
+                    "fontFamily": "Segoe UI",
+                    "fontSize": "2pt",
+                    "color": "#ffffff"
+                  }
+                },
+                {
+                  "value": "SEATTLE BIKE COUNTS",
+                  "textStyle": {
+                    "fontWeight": "bold",
+                    "fontFamily": "Segoe UI Semibold",
+                    "color": "#132d39"
+                  }
+                }
+              ],
+              "horizontalTextAlignment": "center"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

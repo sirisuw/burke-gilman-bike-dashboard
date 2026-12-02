@@ -1,0 +1,152 @@
+table bike_daily
+	lineageTag: 4ae1f887-01c8-4129-8bc5-e8c7137e068f
+
+	/// Total bikes counted across both counter directions
+	measure 'Total Bikes' = SUM(bike_daily[Bikes])
+		formatString: #,##0
+		lineageTag: cd9fd89a-56fb-4c47-a3cf-aa8206e970e0
+
+	/// Average bikes per day with valid counter data (outage days are blank)
+	measure 'Avg Daily' = AVERAGE(bike_daily[Bikes])
+		formatString: #,##0
+		lineageTag: fe9a00bd-79f6-4d92-a717-57ef12afdde1
+
+	measure 'Rainy Avg' = CALCULATE([Avg Daily], bike_daily[IsRainy] = TRUE())
+		formatString: #,##0
+		lineageTag: dc2f2f6d-db87-4a3b-9148-d8e3be6aaa37
+
+	measure 'Dry Avg' = CALCULATE([Avg Daily], bike_daily[IsRainy] = FALSE())
+		formatString: #,##0
+		lineageTag: 5b09a4e6-0012-4279-8c79-3fa256e04f51
+
+	/// Change in average daily rides on wet days vs dry days
+	measure 'Rain Impact %' = IF(ISBLANK([Rainy Avg]) || ISBLANK([Dry Avg]), BLANK(), DIVIDE([Rainy Avg] - [Dry Avg], [Dry Avg]))
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: 9bb2994b-85a4-4ffe-93b7-e75eadc54386
+
+	measure 'Weekend Share' = DIVIDE(CALCULATE([Total Bikes], bike_daily[IsWeekend] = TRUE()), [Total Bikes])
+		formatString: 0.0%
+		lineageTag: 478ae1d3-4584-4aac-a544-07b7eeef49f4
+
+	measure 'Avg Temp C' = AVERAGE(bike_daily[AvgTempC])
+		formatString: 0.0
+		lineageTag: 405e43d6-52f3-49df-a94f-22a7a90ae11c
+
+	/// Data-driven headline. Recomputes with the Year slicer so the claim always matches the visuals.
+	measure Headline = IF(ISBLANK([Rain Impact %]), "Bike counts by weather and hour", "Wet days: " & FORMAT(ABS([Rain Impact %]), "0%") & IF([Rain Impact %] < 0, " fewer", IF([Rain Impact %] > 0, " more", " difference in")) & " counted rides per day")
+		lineageTag: 4d05fce3-f2e0-40ae-be5f-1ce5d0d1680e
+
+	measure Subline = IF(ISBLANK([Weekend Share]), "Burke-Gilman Trail, NE 70th St counter.", "Weekends account for " & FORMAT([Weekend Share], "0%") & " of counted rides at the Burke-Gilman Trail counter.")
+		lineageTag: a50ade46-ec24-4830-8468-7c17c59e4a86
+
+	measure 'Complete days' = COUNT(bike_daily[Bikes])
+		formatString: #,##0
+		lineageTag: 271f692f-d4fa-4229-8536-3fccde05c9be
+
+	column Date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: fb7a4c54-4520-4eb0-ba9c-7401a6661c06
+		summarizeBy: none
+		sourceColumn: Date
+
+		variation Variation
+			isDefault
+			relationship: 994da4bf-9142-45d4-9d55-16c73183ecc5
+			defaultHierarchy: LocalDateTable_772518b0-f7e8-4d38-bd3a-d10ef08e7333.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Bikes
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 849cef76-4d61-42d9-ac8d-b19439656ff1
+		summarizeBy: sum
+		sourceColumn: Bikes
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 25e74586-f279-4cde-9031-cdcbfa86e8c4
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2ed3c855-ed45-43a5-a21e-458307f284e6
+		summarizeBy: sum
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthName
+		dataType: string
+		lineageTag: 8f58a538-dc8b-48cd-b565-a3c67778a4f9
+		summarizeBy: none
+		sourceColumn: MonthName
+		sortByColumn: Month
+
+	column DayOfWeek
+		dataType: string
+		lineageTag: 4c403f8b-e33f-44ff-b2d9-8e682688ee82
+		summarizeBy: none
+		sourceColumn: DayOfWeek
+
+	column IsWeekend
+		dataType: boolean
+		lineageTag: d873bed9-2063-416d-a0dd-c45928e7a962
+		summarizeBy: none
+		sourceColumn: IsWeekend
+
+	column AvgTempC
+		dataType: double
+		formatString: 0.0
+		lineageTag: 58a7d32c-053b-4fa5-84cd-9e8974047a4f
+		summarizeBy: sum
+		sourceColumn: AvgTempC
+
+		annotation SummarizationSetBy = Automatic
+
+	column PrecipMM
+		dataType: double
+		formatString: 0.0
+		lineageTag: cd565de3-20c9-44c9-8f33-bff8135d4d1d
+		summarizeBy: sum
+		sourceColumn: PrecipMM
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsRainy
+		dataType: boolean
+		lineageTag: ba5482d9-67fb-485a-8ecb-e481d38ed272
+		summarizeBy: none
+		sourceColumn: IsRainy
+
+	column 'Month starting' = DATE(bike_daily[Year], bike_daily[Month], 1)
+		dataType: dateTime
+		formatString: MMM yyyy
+		lineageTag: e36880f6-76ce-4184-a01e-18538fc3b788
+		summarizeBy: none
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Weather = IF(bike_daily[IsRainy], "Wet (1 mm+)", "Dry (<1 mm)")
+		dataType: string
+		lineageTag: c2735a12-20a1-4bc4-84f9-eb8f4ada63b6
+		summarizeBy: none
+
+	partition bike_daily = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(#"DataFolder" & "\bike_daily.csv"), [Delimiter=",", Columns=10, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Promoted, {{"Date", type date}, {"Bikes", Int64.Type}, {"Year", Int64.Type}, {"Month", Int64.Type}, {"MonthName", type text}, {"DayOfWeek", type text}, {"IsWeekend", type logical}, {"AvgTempC", type number}, {"PrecipMM", type number}, {"IsRainy", type logical}}),
+					Cleaned = Table.TransformColumns(Typed, {{"Bikes", each if _ = null or _ = 0 or _ > 10000 then null else _, Int64.Type}})
+				in
+					Cleaned
+

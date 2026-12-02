@@ -1,0 +1,100 @@
+{
+  "name": "Burke-Gilman Trail",
+  "dataColors": [
+    "#197D77",
+    "#BD5239",
+    "#9CA3AF",
+    "#5FA8B5",
+    "#F0B27A",
+    "#C9CED6",
+    "#0E4C57",
+    "#B45309",
+    "#6B7280",
+    "#D1E3E6"
+  ],
+  "foreground": "#132D39",
+  "foregroundNeutralSecondary": "#526675",
+  "foregroundNeutralTertiary": "#9CA3AF",
+  "background": "#FFFFFF",
+  "backgroundLight": "#F1F5F7",
+  "backgroundNeutral": "#D9E3E7",
+  "tableAccent": "#197D77",
+  "good": "#1B6B7A",
+  "neutral": "#9CA3AF",
+  "bad": "#E07A1F",
+  "textClasses": {
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 38,
+      "color": "#1B6B7A"
+    },
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 10,
+      "color": "#374151"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 9.5,
+      "color": "#6B7280"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 9,
+      "color": "#526675"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#E5E7EB"
+              }
+            },
+            "radius": 10,
+            "width": 1
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ],
+        "visualHeader": [
+          {
+            "show": false
+          }
+        ],
+        "title": [
+          {
+            "show": true,
+            "fontSize": 10,
+            "bold": true,
+            "fontFace": "Segoe UI Semibold",
+            "fontColor": {
+              "solid": {
+                "color": "#374151"
+              }
+            },
+            "alignment": "left"
+          }
+        ]
+      }
+    }
+  }
+}

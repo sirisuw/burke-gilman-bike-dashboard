@@ -1,0 +1,7 @@
+/// Folder holding the reviewed daily and hourly counts and trail locations.
+/// Point this at the data folder next to the review project.
+expression DataFolder = "C:\path\to\burke-gilman-bike-dashboard\data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 6c6548b5-2e96-4397-94e9-7ccb143e8580
+
+	annotation PBI_ResultType = Text
+

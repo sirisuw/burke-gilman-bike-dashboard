@@ -1,0 +1,74 @@
+table bike_hourly_detail
+	lineageTag: 0ad69486-bc90-4547-9788-1826f5667f7b
+
+	/// Each row is one observed hour on a complete valid date
+	measure 'Avg Bikes per Hour' = AVERAGE(bike_hourly_detail[Bikes])
+		formatString: 0.0
+		lineageTag: 3f47324f-4017-4f6c-9508-ec2be5ebc05f
+
+	/// Mean of complete daily counts for the current selection
+	measure 'Avg Counted Rides per Day' = DIVIDE(SUM(bike_hourly_detail[Bikes]), DISTINCTCOUNT(bike_hourly_detail[Date]))
+		formatString: #,##0
+		lineageTag: 7b6596ce-c81e-4972-874b-dd06b76275c4
+
+	column Date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: b12e3a05-4a0c-4de6-bf90-0338a1aca683
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Hour
+		dataType: int64
+		formatString: 0
+		lineageTag: 02be3c54-b48b-4189-a634-1d3619a7e4db
+		summarizeBy: none
+		sourceColumn: Hour
+
+	column DowNum
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 83506602-c4f6-417c-a98a-05240ed84d8f
+		summarizeBy: none
+		sourceColumn: DowNum
+
+	column DayOfWeek
+		dataType: string
+		lineageTag: ff857d3e-56b4-4d93-9a2c-d59417b2e310
+		summarizeBy: none
+		sourceColumn: DayOfWeek
+		sortByColumn: DowNum
+
+	/// Mon..Sun, for the heatmap rows
+	column Day
+		dataType: string
+		lineageTag: 8f252407-c4bc-4bae-a7c4-f62bb882a586
+		summarizeBy: none
+		sourceColumn: Day
+		sortByColumn: DowNum
+
+	column Bikes
+		dataType: int64
+		formatString: #,##0
+		lineageTag: a1f526ce-a241-4a26-bda3-9e28db42e94f
+		summarizeBy: sum
+		sourceColumn: Bikes
+
+	column 'Day type' = IF(bike_hourly_detail[DowNum] >= 5, "Weekend", "Weekday")
+		dataType: string
+		lineageTag: ea583b5a-43e4-402e-b071-a3aee5cdab17
+		summarizeBy: none
+
+	partition bike_hourly_detail = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(#"DataFolder" & "\bike_hourly_detail.csv"), [Delimiter=",", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Promoted, {{"Date", type date}, {"Hour", Int64.Type}, {"DowNum", Int64.Type}, {"DayOfWeek", type text}, {"Bikes", Int64.Type}, {"Day", type text}})
+				in
+					Typed
+
