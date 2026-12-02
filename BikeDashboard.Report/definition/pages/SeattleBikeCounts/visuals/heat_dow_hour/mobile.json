@@ -1,11 +1,52 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainerMobileState/2.10.0/schema.json",
   "position": {
-    "x": 0,
-    "y": 1074,
-    "z": 0,
-    "height": 251.14854517611025,
-    "width": 323.99999999999994,
-    "tabOrder": 11000
+    "x": 8,
+    "y": 961,
+    "z": 10000,
+    "height": 280,
+    "width": 308,
+    "tabOrder": 10000
+  },
+  "objects": {
+    "columnHeaders": [
+      {
+        "properties": {
+          "columnAdjustment": {
+            "expr": {
+              "Literal": {
+                "Value": "'fitToContent'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "values": [],
+    "rowHeaders": [],
+    "grid": [],
+    "subTotals": []
+  },
+  "visualContainerObjects": {
+    "subTitle": [
+      {
+        "properties": {
+          "text": {
+            "expr": {
+              "Literal": {
+                "Value": "'Swipe across for later hours.'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "background": [],
+    "border": [],
+    "dropShadow": [],
+    "visualHeader": [],
+    "padding": [],
+    "title": [],
+    "general": []
   }
 }

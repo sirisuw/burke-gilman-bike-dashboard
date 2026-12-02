@@ -206,7 +206,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#BD5239'"
+                      "Value": "'#73469C'"
                     }
                   }
                 }
@@ -372,7 +372,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D9E3E7'"
+                      "Value": "'#D6DFD8'"
                     }
                   }
                 }
@@ -468,7 +468,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Teal line shows the trail. The dot marks the bike counter.'"
+                  "Value": "'Teal trail line and purple counter marker'"
                 }
               }
             },
@@ -550,7 +550,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#132D39'"
+                      "Value": "'#172E35'"
                     }
                   }
                 }

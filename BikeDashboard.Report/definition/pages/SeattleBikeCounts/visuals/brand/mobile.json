@@ -1,12 +1,12 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainerMobileState/2.10.0/schema.json",
   "position": {
-    "x": 0,
-    "y": 43,
-    "z": 12000,
-    "height": 88,
-    "width": 306,
-    "tabOrder": 12000
+    "x": 8,
+    "y": 8,
+    "width": 308,
+    "height": 54,
+    "z": 0,
+    "tabOrder": 0
   },
   "objects": {
     "general": [
@@ -16,12 +16,12 @@
             {
               "textRuns": [
                 {
-                  "value": "Bike counts on the Burke-Gilman Trail",
+                  "value": "Trail bike counts",
                   "textStyle": {
-                    "fontWeight": "bold",
                     "fontFamily": "Segoe UI Semibold",
-                    "fontSize": "18pt",
-                    "color": "#132d39"
+                    "fontWeight": "bold",
+                    "fontSize": "17pt",
+                    "color": "#172E35"
                   }
                 }
               ]

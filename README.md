@@ -8,7 +8,7 @@ Open the download in Power BI Desktop to use both pages immediately. The data ar
 
 ## Bike Counts
 
-The counter recorded **3,872,605 passes across 3,960 complete, valid days**. The overview shows monthly averages, observed weather differences, and a weekday-by-hour heatmap. The year filter applies to both pages.
+The counter recorded **3,872,605 passes across 3,960 complete, valid days**. The overview shows monthly averages, observed weather differences, and a weekday-by-hour heatmap. The Year filter applies to both pages. The heatmap has its own Weather selector. Orange shows wet days, blue shows dry days, and teal shows all days. Darker cells indicate more recorded bicycle passes per hour.
 
 ![Bike Counts overview with four KPIs, monthly trend, weather scatter plot and hourly heatmap](images/bike-counts-preview.png)
 
@@ -16,7 +16,13 @@ The counter recorded **3,872,605 passes across 3,960 complete, valid days**. The
 
 The Azure map shows the mapped Seattle trail and the counter location. Across the full period, weekday counts peak at **5 p.m.** and weekend counts peak at **2 p.m.**
 
-![Azure map with the Burke-Gilman Trail in teal and the counter in orange, next to hourly and weekday charts](images/trail-timing-preview.png)
+![Azure map with the Burke-Gilman Trail in teal and the counter in purple, next to hourly and weekday charts](images/trail-timing-preview.png)
+
+## Phone layout
+
+Both pages have dedicated portrait layouts. The heatmap scrolls horizontally to show later hours.
+
+![Phone layouts for Bike Counts, the wet-day heatmap, and the trail map](images/phone-preview.png)
 
 ## Edit or refresh from source
 

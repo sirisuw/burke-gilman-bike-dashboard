@@ -19,11 +19,12 @@
               {
                 "textRuns": [
                   {
-                    "value": "Daily bicycle counts at the NE 70th Street counter",
+                    "value": "NE 70th Street counter, Seattle",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
+                      "fontWeight": "normal",
                       "fontSize": "12pt",
-                      "color": "#526675"
+                      "color": "#4C6267"
                     }
                   }
                 ]

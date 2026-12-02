@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "heat_dow_hour",
   "position": {
-    "x": 236.07963246554363,
-    "y": 521,
+    "x": 243.61408882082694,
+    "y": 528.6676875957121,
     "z": 0,
-    "height": 275,
+    "height": 269.98468606431851,
     "width": 1097.5191424196018,
     "tabOrder": 17000
   },
@@ -126,47 +126,13 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "FillRule": {
-                      "Input": {
-                        "SelectRef": {
-                          "ExpressionName": "bike_hourly_detail.Avg Bikes per Hour"
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "bike_hourly_detail"
                         }
                       },
-                      "FillRule": {
-                        "linearGradient2": {
-                          "min": {
-                            "color": {
-                              "Literal": {
-                                "Value": "'#F3F8F7'"
-                              }
-                            },
-                            "value": {
-                              "Literal": {
-                                "Value": "0D"
-                              }
-                            }
-                          },
-                          "max": {
-                            "color": {
-                              "Literal": {
-                                "Value": "'#5EADA5'"
-                              }
-                            },
-                            "value": {
-                              "Literal": {
-                                "Value": "170D"
-                              }
-                            }
-                          },
-                          "nullColoringStrategy": {
-                            "strategy": {
-                              "Literal": {
-                                "Value": "'noColor'"
-                              }
-                            }
-                          }
-                        }
-                      }
+                      "Property": "Heat cell color"
                     }
                   }
                 }
@@ -367,7 +333,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D9E3E7'"
+                      "Value": "'#D6DFD8'"
                     }
                   }
                 }
@@ -463,7 +429,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Average bicycles by day and local hour. Darker shading means more bicycles.'"
+                  "Value": "'All weather: teal   ·   Dry: blue   ·   Wet: orange   ·   Darker means more bicycles'"
                 }
               }
             },
@@ -522,7 +488,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'When the trail is busiest'"
+                  "Value": "'Bike counts by day and hour'"
                 }
               }
             },
@@ -545,7 +511,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#132D39'"
+                      "Value": "'#172E35'"
                     }
                   }
                 }

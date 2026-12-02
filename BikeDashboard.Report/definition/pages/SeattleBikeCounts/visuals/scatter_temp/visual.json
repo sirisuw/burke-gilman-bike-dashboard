@@ -297,6 +297,90 @@
             }
           }
         }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#3159A6'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "bike_daily"
+                          }
+                        },
+                        "Property": "Weather"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Dry (<1 mm)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#BA561C'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "bike_daily"
+                          }
+                        },
+                        "Property": "Weather"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Wet (1 mm+)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -346,7 +430,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D9E3E7'"
+                      "Value": "'#D6DFD8'"
                     }
                   }
                 }
@@ -524,7 +608,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#132D39'"
+                      "Value": "'#172E35'"
                     }
                   }
                 }

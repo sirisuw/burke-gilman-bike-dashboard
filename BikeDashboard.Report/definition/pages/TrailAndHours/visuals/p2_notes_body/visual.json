@@ -19,11 +19,12 @@
               {
                 "textRuns": [
                   {
-                    "value": "The teal line traces mapped trail segments.",
+                    "value": "Teal line shows mapped trail segments.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
+                      "fontWeight": "normal",
                       "fontSize": "10pt",
-                      "color": "#526675"
+                      "color": "#4C6267"
                     }
                   }
                 ]
@@ -31,11 +32,12 @@
               {
                 "textRuns": [
                   {
-                    "value": "The dot marks the NE 70th Street counter.",
+                    "value": "The purple dot marks the NE 70th Street counter.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
+                      "fontWeight": "normal",
                       "fontSize": "10pt",
-                      "color": "#526675"
+                      "color": "#4C6267"
                     }
                   }
                 ]

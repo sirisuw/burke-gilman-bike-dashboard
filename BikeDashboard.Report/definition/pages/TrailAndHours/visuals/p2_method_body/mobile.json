@@ -1,45 +1,11 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainerMobileState/2.10.0/schema.json",
   "position": {
-    "x": 1,
-    "y": 1147,
-    "z": 9000,
-    "height": 104,
-    "width": 323,
-    "tabOrder": 9000
-  },
-  "objects": {
-    "general": [
-      {
-        "properties": {
-          "paragraphs": [
-            {
-              "textRuns": [
-                {
-                  "value": "Drag to pan. Use + and - to zoom.",
-                  "textStyle": {
-                    "fontFamily": "Segoe UI",
-                    "fontSize": "10pt",
-                    "color": "#526675"
-                  }
-                }
-              ]
-            },
-            {
-              "textRuns": [
-                {
-                  "value": "The year filter updates the charts. The counter stays in the same place.",
-                  "textStyle": {
-                    "fontFamily": "Segoe UI",
-                    "fontSize": "10pt",
-                    "color": "#526675"
-                  }
-                }
-              ]
-            }
-          ]
-        }
-      }
-    ]
+    "x": 8,
+    "y": 1100,
+    "width": 308,
+    "height": 75,
+    "z": 6000,
+    "tabOrder": 6000
   }
 }

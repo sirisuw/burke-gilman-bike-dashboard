@@ -1,9 +1,9 @@
 {
   "name": "Burke-Gilman Trail",
   "dataColors": [
-    "#197D77",
-    "#BD5239",
-    "#9CA3AF",
+    "#126B65",
+    "#3159A6",
+    "#73469C",
     "#5FA8B5",
     "#F0B27A",
     "#C9CED6",
@@ -12,13 +12,13 @@
     "#6B7280",
     "#D1E3E6"
   ],
-  "foreground": "#132D39",
+  "foreground": "#172E35",
   "foregroundNeutralSecondary": "#526675",
   "foregroundNeutralTertiary": "#9CA3AF",
   "background": "#FFFFFF",
-  "backgroundLight": "#F1F5F7",
-  "backgroundNeutral": "#D9E3E7",
-  "tableAccent": "#197D77",
+  "backgroundLight": "#F4F6F2",
+  "backgroundNeutral": "#D6DFD8",
+  "tableAccent": "#126B65",
   "good": "#1B6B7A",
   "neutral": "#9CA3AF",
   "bad": "#E07A1F",
@@ -31,17 +31,17 @@
     "title": {
       "fontFace": "Segoe UI Semibold",
       "fontSize": 10,
-      "color": "#374151"
+      "color": "#172E35"
     },
     "header": {
       "fontFace": "Segoe UI Semibold",
       "fontSize": 9.5,
-      "color": "#6B7280"
+      "color": "#4C6267"
     },
     "label": {
       "fontFace": "Segoe UI",
       "fontSize": 9,
-      "color": "#526675"
+      "color": "#4C6267"
     }
   },
   "visualStyles": {

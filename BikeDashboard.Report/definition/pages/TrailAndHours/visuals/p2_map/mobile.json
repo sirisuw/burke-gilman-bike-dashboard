@@ -1,12 +1,12 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainerMobileState/2.10.0/schema.json",
   "position": {
-    "x": 0,
-    "y": 271,
-    "z": 1000,
-    "height": 316.778603268945,
-    "width": 324,
-    "tabOrder": 4000
+    "x": 8,
+    "y": 183,
+    "z": 3000,
+    "height": 348,
+    "width": 308,
+    "tabOrder": 3000
   },
   "objects": {
     "mapControls": [
@@ -15,25 +15,25 @@
           "zoom": {
             "expr": {
               "Literal": {
-                "Value": "9.82D"
+                "Value": "9.85D"
               }
             }
           },
           "centerLatitude": {
             "expr": {
               "Literal": {
-                "Value": "47.69686270838042D"
+                "Value": "47.690115093611546D"
               }
             }
           },
           "centerLongitude": {
             "expr": {
               "Literal": {
-                "Value": "-122.32499902158906D"
+                "Value": "-122.33399704421322D"
               }
             }
           },
-          "autoZoomIncludesReferenceLayer": {
+          "autoZoom": {
             "expr": {
               "Literal": {
                 "Value": "false"
@@ -43,19 +43,7 @@
         }
       }
     ],
-    "bubbleLayer": [
-      {
-        "properties": {
-          "markerRangeType": {
-            "expr": {
-              "Literal": {
-                "Value": "'scatterDeprecated'"
-              }
-            }
-          }
-        }
-      }
-    ],
+    "bubbleLayer": [],
     "filledMap": [],
     "heatMapLayer": [],
     "legend": [],

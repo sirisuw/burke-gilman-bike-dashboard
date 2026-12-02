@@ -11,6 +11,23 @@ table bike_hourly_detail
 		formatString: #,##0
 		lineageTag: 7b6596ce-c81e-4972-874b-dd06b76275c4
 
+	/// A fixed set of count bands, with hue identifying the selected weather group.
+	measure 'Heat cell color' =
+			VAR Counted = [Avg Bikes per Hour]
+			VAR Band = SWITCH(TRUE(), Counted < 20, 1, Counted < 50, 2, Counted < 85, 3, Counted < 125, 4, 5)
+			VAR Weather = SELECTEDVALUE(bike_daily[Weather])
+			RETURN
+				IF(
+					ISBLANK(Counted), BLANK(),
+					SWITCH(
+						Weather,
+						"Wet (1 mm+)", SWITCH(Band, 1, "#FFF3E6", 2, "#FFDEBA", 3, "#FBC690", 4, "#F1A965", "#DE8A47"),
+						"Dry (<1 mm)", SWITCH(Band, 1, "#F0F5FF", 2, "#DEE9FC", 3, "#C2D5F5", 4, "#9DBCEC", "#7BA4DB"),
+						SWITCH(Band, 1, "#EDF6F3", 2, "#DAEDE7", 3, "#BADFD4", 4, "#95CFC1", "#6FB7A7")
+					)
+				)
+		lineageTag: 693158ef-8b5e-46d6-b3d4-9a7aed54f0d8
+
 	column Date
 		dataType: dateTime
 		formatString: yyyy-MM-dd

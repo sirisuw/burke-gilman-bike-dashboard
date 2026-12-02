@@ -19,11 +19,12 @@
               {
                 "textRuns": [
                   {
-                    "value": "Explore the Seattle trail and compare hourly and weekday patterns.",
+                    "value": "Counter location and riding patterns by time of day",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
+                      "fontWeight": "normal",
                       "fontSize": "12pt",
-                      "color": "#526675"
+                      "color": "#4C6267"
                     }
                   }
                 ]

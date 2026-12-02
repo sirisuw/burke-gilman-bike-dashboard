@@ -19,12 +19,12 @@
               {
                 "textRuns": [
                   {
-                    "value": "The trail and when riders pass",
+                    "value": "Burke-Gilman Trail & timing",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
+                      "fontWeight": "bold",
                       "fontSize": "26pt",
-                      "color": "#132D39",
-                      "fontWeight": "bold"
+                      "color": "#172E35"
                     }
                   }
                 ]

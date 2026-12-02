@@ -62,7 +62,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#BD5239'"
+                      "Value": "'#BA561C'"
                     }
                   }
                 }
@@ -126,7 +126,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D9E3E7'"
+                      "Value": "'#D6DFD8'"
                     }
                   }
                 }
@@ -222,7 +222,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Difference in daily averages'"
+                  "Value": "'Daily average difference'"
                 }
               }
             },
@@ -304,7 +304,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#132D39'"
+                      "Value": "'#172E35'"
                     }
                   }
                 }

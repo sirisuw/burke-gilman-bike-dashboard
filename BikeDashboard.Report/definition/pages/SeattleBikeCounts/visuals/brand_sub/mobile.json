@@ -1,11 +1,11 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainerMobileState/2.10.0/schema.json",
   "position": {
-    "x": 0,
-    "y": 348,
-    "z": 8000,
-    "height": 30,
-    "width": 324,
+    "x": 8,
+    "y": 65,
+    "width": 308,
+    "height": 31,
+    "z": 1000,
     "tabOrder": 1000
   },
   "objects": {
@@ -16,11 +16,12 @@
             {
               "textRuns": [
                 {
-                  "value": "Daily bicycle counts at the NE 70th Street counter",
+                  "value": "NE 70th Street counter, Seattle",
                   "textStyle": {
                     "fontFamily": "Segoe UI",
-                    "fontSize": "10.5pt",
-                    "color": "#526675"
+                    "fontWeight": "normal",
+                    "fontSize": "10pt",
+                    "color": "#4C6267"
                   }
                 }
               ]

@@ -14,7 +14,7 @@
               "color": {
                 "expr": {
                   "Literal": {
-                    "Value": "'#F1F5F7'"
+                    "Value": "'#F4F6F2'"
                   }
                 }
               }
@@ -30,5 +30,47 @@
         }
       }
     ]
-  }
+  },
+  "visualInteractions": [
+    {
+      "source": "slicer_heat_weather",
+      "target": "slicer_year",
+      "type": "NoFilter"
+    },
+    {
+      "source": "slicer_heat_weather",
+      "target": "kpi_total",
+      "type": "NoFilter"
+    },
+    {
+      "source": "slicer_heat_weather",
+      "target": "kpi_avg_daily",
+      "type": "NoFilter"
+    },
+    {
+      "source": "slicer_heat_weather",
+      "target": "kpi_rain_impact",
+      "type": "NoFilter"
+    },
+    {
+      "source": "slicer_heat_weather",
+      "target": "kpi_weekend_share",
+      "type": "NoFilter"
+    },
+    {
+      "source": "slicer_heat_weather",
+      "target": "line_month",
+      "type": "NoFilter"
+    },
+    {
+      "source": "slicer_heat_weather",
+      "target": "scatter_temp",
+      "type": "NoFilter"
+    },
+    {
+      "source": "slicer_heat_weather",
+      "target": "heat_dow_hour",
+      "type": "DataFilter"
+    }
+  ]
 }

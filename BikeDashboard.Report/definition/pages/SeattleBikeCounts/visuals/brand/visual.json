@@ -19,12 +19,12 @@
               {
                 "textRuns": [
                   {
-                    "value": "Bike counts on the Burke-Gilman Trail",
+                    "value": "Burke-Gilman Trail bike counts",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
+                      "fontWeight": "bold",
                       "fontSize": "26pt",
-                      "color": "#132D39",
-                      "fontWeight": "bold"
+                      "color": "#172E35"
                     }
                   }
                 ]
